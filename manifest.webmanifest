@@ -1,0 +1,11 @@
+{
+  "name": "Vishwa Vaani Telugu News",
+  "short_name": "Vishwa Vaani",
+  "lang": "te",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6fb",
+  "theme_color": "#0755a5",
+  "description": "విశ్వవాణి తెలుగు వార్తలు"
+}

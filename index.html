@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0755a5">
+  <meta name="description" content="విశ్వవాణి తెలుగు వార్తలు - తాజా వార్తలు, స్థానిక వార్తలు, ఫోటోలు">
+  <title>విశ్వవాణి | Vishwa Vaani News</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <style>
+    :root{--blue:#0755a5;--deep:#063b78;--bg:#f2f6fb;--ink:#172337;--muted:#66758a;--line:#dce5ef}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Telugu",sans-serif}
+    header{background:linear-gradient(120deg,var(--deep),#0874d1);color:#fff;padding:16px max(16px,calc((100vw - 920px)/2));position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #082b5633}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:min(260px,72vw);height:64px;object-fit:contain;object-position:left center;background:#fff;border-radius:10px;padding:4px}
+    h1{font-size:23px;line-height:1.2;margin:0}.tag{font-size:12px;opacity:.9;margin-top:3px}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.live{font-size:11px;background:#e32636;color:white;padding:5px 9px;border-radius:20px;font-weight:800}
+    .toolbar{max-width:920px;margin:12px auto 0;display:flex;gap:8px;padding:0 14px}
+    input,select,button{font:inherit} input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+    button{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+    nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;max-width:920px;margin:auto;scrollbar-width:none}
+    nav button{white-space:nowrap;background:#e4edf8;color:var(--deep);padding:8px 12px;font-size:13px}
+    nav button.active{background:var(--blue);color:#fff}
+    main{max-width:920px;margin:0 auto;padding:8px 14px 90px}
+    .status{font-size:13px;color:var(--muted);padding:10px 2px}
+    .section-title{font-size:18px;margin:10px 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    article{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #17395c0a}
+    article img{width:100%;height:145px;object-fit:cover;background:#e8eef6;display:block}
+    .body{padding:11px}.meta{font-size:11px;color:var(--muted);margin-bottom:6px}
+    article h2{font-size:15px;line-height:1.5;margin:0 0 8px}
+    .excerpt{font-size:12px;line-height:1.55;color:#526176;margin:0 0 10px}
+    .actions{display:flex;gap:7px;flex-wrap:wrap}.actions a,.actions button{font-size:12px;text-decoration:none;padding:7px 9px;border-radius:8px}
+    .actions a{background:#eaf2fc;color:var(--deep);font-weight:700}.actions button{background:#128c50}
+    .empty{background:#fff;padding:22px;border-radius:12px;color:var(--muted);text-align:center;grid-column:1/-1}
+    .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:26px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:4}
+    .bottom a{color:var(--deep);text-decoration:none;font-size:12px;font-weight:700;text-align:center}
+    .bottom span{display:block;font-size:19px}
+    footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+    @media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}article img{height:160px}}
+    @media(max-width:390px){.grid{grid-template-columns:1fr}article img{height:185px}.live{display:none}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <div class="brand"><img class="logo" src="./vishwavani-logo.webp" alt="విశ్వవాణి - తెలుగు ప్రజల స్వరం ప్రపంచానికి"></div>
+    <span class="live">తాజా వార్తలు</span>
+  </div>
+</header>
+<div class="toolbar">
+  <input id="search" type="search" placeholder="వార్తలు వెతకండి..." aria-label="వార్తలు వెతకండి">
+  <button id="refresh" type="button">రిఫ్రెష్</button>
+</div>
+<nav id="categories" aria-label="వార్తల విభాగాలు">
+  <button class="active" data-cat="all">అన్ని వార్తలు</button>
+  <button data-cat="తెలంగాణ">తెలంగాణ</button>
+  <button data-cat="ఆంధ్రప్రదేశ్">ఆంధ్రప్రదేశ్</button>
+  <button data-cat="రాజకీయాలు">రాజకీయాలు</button>
+  <button data-cat="స్థానిక వార్తలు">స్థానిక వార్తలు</button>
+  <button data-cat="జాతీయం">జాతీయం</button>
+  <button data-cat="అంతర్జాతీయం">అంతర్జాతీయం</button>
+</nav>
+<main>
+  <div class="status" id="status" role="status">వార్తలు లోడ్ అవుతున్నాయి...</div>
+  <h2 class="section-title">తాజా వార్తలు</h2>
+  <section class="grid" id="news"></section>
+  <footer>© <span id="year"></span> VISHWAVANI ALL RIGHTS RESERVED</footer>
+</main>
+<div class="bottom">
+  <a href="./"><span>⌂</span>హోమ్</a>
+  <a href="https://vishwavanitelugu.blogspot.com/" target="_blank" rel="noopener"><span>▤</span>వెబ్‌సైట్</a>
+  <a href="https://vishwavanitelugu.blogspot.com/search/label/E-Paper" target="_blank" rel="noopener"><span>▣</span>ఈ-పేపర్</a>
+  <a href="https://wa.me/?text=Vishwa%20Vaani%20Telugu%20News%20https%3A%2F%2Fvishwavanitelugu.blogspot.com%2F" target="_blank" rel="noopener"><span>↗</span>షేర్</a>
+</div>
+<script>
+(() => {
+  const BLOG = "https://vishwavanitelugu.blogspot.com";
+  const FEED = BLOG + "/feeds/posts/default?alt=json-in-script&max-results=50";
+  const newsEl = document.getElementById("news");
+  const statusEl = document.getElementById("status");
+  const searchEl = document.getElementById("search");
+  let posts = [], category = "all";
+
+  const clean = s => (s || "").replace(/<script[\s\S]*?<\/script>/gi,"").replace(/<style[\s\S]*?<\/style>/gi,"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g," ").trim();
+  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const dateText = s => { try{return new Intl.DateTimeFormat("te-IN",{day:"numeric",month:"short",year:"numeric"}).format(new Date(s));}catch(e){return "";} };
+  function imageOf(entry) {
+    if(entry.media$thumbnail && entry.media$thumbnail.url) return entry.media$thumbnail.url.replace(/\/s\d+(-c)?\//,"/s640/");
+    const html = entry.content?.$t || entry.summary?.$t || "";
+    const m = html.match(/<img[^>]+src=["']([^"']+)/i);
+    return m ? m[1] : "";
+  }
+  function linkOf(entry) {
+    const links = entry.link || [];
+    const item = links.find(x => x.rel === "alternate");
+    return item ? item.href : BLOG;
+  }
+  function render() {
+    const q = searchEl.value.trim().toLocaleLowerCase();
+    const filtered = posts.filter(p => {
+      const matchesCat = category === "all" || p.labels.some(x => x.toLocaleLowerCase().includes(category.toLocaleLowerCase()));
+      return matchesCat && (!q || (p.title + " " + p.summary + " " + p.labels.join(" ")).toLocaleLowerCase().includes(q));
+    });
+    newsEl.innerHTML = "";
+    if(!filtered.length){newsEl.innerHTML='<div class="empty">ఈ విభాగంలో వార్తలు లేవు. మరో విభాగాన్ని ఎంచుకోండి.</div>';return;}
+    filtered.forEach(p => {
+      const card = document.createElement("article");
+      const img = p.image ? `<img loading="lazy" src="${esc(p.image)}" alt="">` : `<img loading="lazy" src="./icon-512.png" alt="విశ్వవాణి">`;
+      const share = "https://wa.me/?text=" + encodeURIComponent(p.title + " " + p.url);
+      card.innerHTML = `${img}<div class="body"><div class="meta">${esc(dateText(p.date))} · ${esc(p.labels.slice(0,2).join(" • "))}</div><h2>${esc(p.title)}</h2><p class="excerpt">${esc(p.summary.slice(0,145))}${p.summary.length>145?"…":""}</p><div class="actions"><a href="${esc(p.url)}" target="_blank" rel="noopener">పూర్తి వార్త చదవండి</a><a href="${esc(share)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
+      newsEl.appendChild(card);
+    });
+  }
+  function loadFeed() {
+    statusEl.textContent = "వార్తలు లోడ్ అవుతున్నాయి...";
+    const callback = "vwFeed_" + Date.now();
+    const script = document.createElement("script");
+    const timeout = setTimeout(() => { cleanup(); statusEl.textContent = "వార్తలు లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి."; }, 15000);
+    function cleanup(){clearTimeout(timeout);delete window[callback];script.remove();}
+    window[callback] = data => {
+      cleanup();
+      const entries = data?.feed?.entry || [];
+      posts = entries.map(e => ({
+        title: clean(e.title?.$t || "శీర్షిక లేదు"),
+        url: linkOf(e), date: e.published?.$t || "",
+        labels: (e.category || []).map(c => c.term || ""),
+        image: imageOf(e),
+        summary: clean(e.summary?.$t || e.content?.$t || "")
+      }));
+      statusEl.textContent = posts.length ? `${posts.length} వార్తలు అందుబాటులో ఉన్నాయి` : "ప్రస్తుతం వార్తలు లేవు.";
+      render();
+    };
+    script.onerror = () => {cleanup();statusEl.textContent="Blogger ఫీడ్ అందుబాటులో లేదు. కొద్దిసేపటి తర్వాత ప్రయత్నించండి.";};
+    script.src = FEED + "&callback=" + callback;
+    document.body.appendChild(script);
+  }
+  document.getElementById("categories").addEventListener("click", e => {
+    const b = e.target.closest("button[data-cat]"); if(!b)return;
+    category = b.dataset.cat;
+    document.querySelectorAll("#categories button").forEach(x=>x.classList.toggle("active",x===b));
+    render();
+  });
+  searchEl.addEventListener("input",render);
+  document.getElementById("refresh").addEventListener("click",loadFeed);
+  document.getElementById("year").textContent = new Date().getFullYear();
+  if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  loadFeed();
+})();
+</script>
+</body>
+</html>
